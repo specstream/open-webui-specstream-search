@@ -1,0 +1,23 @@
+# Open WebUI with SpecStream as its web search and its web page loader.
+#   cp .env.example .env   then put your key in .env
+#   docker compose up -d   and open http://localhost:3000
+# The environment seeds Open WebUI's settings on its first start. After that, Admin Panel,
+# Settings, Web Search holds them, so change them there.
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    ports:
+      - "3000:8080"
+    volumes:
+      - open-webui:/app/backend/data
+    environment:
+      ENABLE_WEB_SEARCH: "true"
+      WEB_SEARCH_ENGINE: external
+      EXTERNAL_WEB_SEARCH_URL: https://api.specstream.ai/openwebui/search
+      EXTERNAL_WEB_SEARCH_API_KEY: ${SPECSTREAM_API_KEY}
+      WEB_SEARCH_RESULT_COUNT: "5"
+      WEB_LOADER_ENGINE: external
+      EXTERNAL_WEB_LOADER_URL: https://api.specstream.ai/openwebui/loader
+      EXTERNAL_WEB_LOADER_API_KEY: ${SPECSTREAM_API_KEY}
+volumes:
+  open-webui:
